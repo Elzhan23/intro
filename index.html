@@ -11,7 +11,7 @@
 
 </head>
 
-<body class="flex justify-center items-center lg:bg-white bg-white ">
+<body class="justify-center items-center lg:bg-white bg-white ">
   <div class="container flex overflow-hidden flex-col ">
     <div class="header p-6 flex justify-between w-full">
       <img src="./images/logo.svg" class="w-20 lg:hidden">
@@ -22,51 +22,86 @@
         <span>Careers</span>
         <span>About</span>
       </div>
-      <div class="media flex p-3">
-        <div class="block lg:hidden w-6 cursor-pointer">
-          <img src="./images/icon-menu.svg" class="w-[200px]">
+      <div class="right-button flex items-center">
+        <nav
+          class="navi hidden flex-col absolute top-20 right-5 left-5 bg-white p-8 rounded-lg md:hidden border border-gray-100">
+          <div class="flex flex-col gap-5 text-lg">
+            <a href="#">Features</a>
+            <a href="#">Company</a>
+            <a href="#">Careers</a>
+            <a href="#">About</a>
+          </div>
+        </nav>
+
+        <div class="buttons md:hidden">
+          <button class="btn-burger block">
+            <img src="./images/icon-menu.svg">
+          </button>
+
+          <button class="btn-x hidden text-3xl font-bold text-gray-700">
+            &times;
+          </button>
+
+          <div class="head flex gap-5">
+            <p class="w-1 p-2 hidden md:block">Login</p>
+            <button class="ml-6 p-2 w-[100px] border-2 border-black rounded-xl hidden md:block">Register</button>
+          </div>
         </div>
       </div>
-      <div class="right-button hidden lg:!block">
-        <span class="w-1 p-2">Login</span>
-        <button class="ml-6 p-2 w-[100px] border-2 border-black rounded-xl">Register</button>
-      </div>
-    </div>
-    <div class="general flex flex-col lg:flex-row">
-
-      <div class="left px-6 lg:px-20 lg:mt-[100px] text-center lg:text-left">
-
-        <img src="/images/image-hero-mobile.png" class="block md:hidden w-full mb-6">
-
-        <h1 class="font-bold text-3xl lg:text-6xl">
-          Make <br>remote work
-        </h1>
-
-        <p class="mt-6">
-          Get your team in sync, no matter your <br>location.
-          Streamline processes, create <br>team rituals,
-          and watch productivity soar.
-        </p>
-
-        <button class="mt-6 bg-black text-white p-2 w-[120px] rounded-lg">
-          Learn more
-        </button>
-
-        <div class="flex gap-10 mt-25">
-          <img src="images/client-databiz.svg">
-          <img src="images/client-audiophile.svg">
-          <img src="images/client-meet.svg">
-          <img src="images/client-maker.svg">
-        </div>
-
-      </div>
-
-      <div class="right hidden lg:flex justify-center items-center mt-[80px] ml-[300px]">
-        <img src="./images/image-hero-desktop.png" class="w-[350px]">
-      </div>
-
     </div>
   </div>
+  </div>
+  <div class="general flex flex-col lg:flex-row">
+
+    <div class="left px-6 lg:px-20 lg:mt-[100px] text-center lg:text-left">
+
+      <img src="/images/image-hero-mobile.png" class="block md:hidden w-full mb-6">
+
+      <h1 class="font-bold text-3xl lg:text-6xl">
+        Make <br>remote work
+      </h1>
+
+      <p class="mt-6">
+        Get your team in sync, no matter your <br>location.
+        Streamline processes, create <br>team rituals,
+        and watch productivity soar.
+      </p>
+
+      <button class="mt-6 bg-black text-white p-2 w-[120px] rounded-lg">
+        Learn more
+      </button>
+
+      <div class="flex gap-10 mt-25">
+        <img src="images/client-databiz.svg">
+        <img src="images/client-audiophile.svg">
+        <img src="images/client-meet.svg">
+        <img src="images/client-maker.svg">
+      </div>
+
+    </div>
+
+    <div class="right hidden lg:flex justify-center items-center mt-[80px] ml-[300px]">
+      <img src="./images/image-hero-desktop.png" class="w-[350px]">
+    </div>
+
+  </div>
+  </div>
+  <script>
+    const btnBurger = document.querySelector(".btn-burger");
+    const btnX = document.querySelector(".btn-x");
+    const nav = document.querySelector(".navi");
+
+    const toggleMenu = () => {
+      btnBurger.classList.toggle("hidden");
+      btnX.classList.toggle("hidden");
+      nav.classList.toggle("hidden");
+      nav.classList.toggle("flex");
+
+    };
+
+    btnBurger.addEventListener("click", toggleMenu);
+    btnX.addEventListener("click", toggleMenu);
+  </script>
 </body>
 
 </html>
